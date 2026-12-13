@@ -47,6 +47,8 @@ def verified(ids, wiki=WIKI, index=INDEX):
     anchors = json.loads(index.read_text(encoding='utf-8'))
     selected, cache = [], {}
     for key in ids:
+        if len(selected) >= 2:
+            break
         if key in EXTRA:
             selected.append(key)
             continue
@@ -64,8 +66,6 @@ def verified(ids, wiki=WIKI, index=INDEX):
             cache[path] = {hashlib.sha256(line.strip().encode()).hexdigest() for line in lines}
         if digest in cache[path]:
             selected.append(key)
-        if len(selected) == 2:
-            break
     return selected
 
 

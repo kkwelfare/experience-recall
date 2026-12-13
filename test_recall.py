@@ -15,6 +15,19 @@ class RecallTests(unittest.TestCase):
         for text, ids in cases:
             self.assertEqual(recall(text), ids, text)
 
+    def test_linked_requests(self):
+        request = 'スライドの見出しの重なりを直して'
+        link = 'https://example.org/動画の一部を修正'
+        for msg in (link, '<'+link+'|動画を修正>', 'OK '+link, '```'+request+'``` '+link):
+            self.assertEqual(recall(msg), [], msg)
+        for msg in (request+' '+link, link+'\n'+request, '<'+link+'|資料> '+request):
+            self.assertEqual(recall(msg), ['layout','coverage'], msg)
+
+    def test_limit_with_extra_cards(self):
+        from recall import verified
+        for ids in (['coverage','mouth','sequence','voice'], ['voice','mouth','image']):
+            self.assertEqual(verified(ids), ids[:2])
+
     def test_quiet(self):
         for msg in ['OK','再起動した','動画の料金は？','進めて','手のひらの意味は？','今日の予定を確認して',
                     '動画を作って','/reset','Slackの通知だけ修正','資料を共有して','このポーズは何？']:

@@ -3,9 +3,13 @@ import re
 
 
 def route(text):
+    # Match the request, never link targets or Slack link labels.
+    if not text or len(text) > 1600:
+        return []
+    text = re.sub(r'<https?://[^<>\n]*>|https?://[^\s<>]+', ' ', text, flags=re.I).strip()
     def has(pattern):
         return re.search(pattern, text, re.I) is not None
-    if not text or len(text)>1600 or has(r'Cronjob Response:|```|https?://|^/|\[(?:kanban|important|background|system|context comp|async |cron|task |still in |out-of-band)|仕組み|とは何|意味は|どういう|翻訳して|例文|ルールを説明'):
+    if not text or has(r'Cronjob Response:|```|^/|\[(?:kanban|important|background|system|context comp|async |cron|task |still in |out-of-band)|仕組み|とは何|意味は|どういう|翻訳して|例文|ルールを説明'):
         return []
     if has('という文を|という表現を|言い換えて|返信文|以下の返信|以下の文章を要約|不自然ではない|(?:プラグイン|サービス)を停止|セッション区切|記述を見た|今回はOK'):
         return []
