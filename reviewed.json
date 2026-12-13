@@ -1,0 +1,22 @@
+{
+  "coverage": [
+    "docs/lessons.md",
+    "e5c4e422a04bead4daacada735e6faefa24d09efc3920dbbd927c55c6247984f"
+  ],
+  "sequence": [
+    "docs/lessons.md",
+    "35542de3480b3451bb510407a4ba390464cc73a2c8102135b63229fc7271b51b"
+  ],
+  "retired": [
+    "docs/lessons.md",
+    "0a30703c125114ca3e186032badd262938de70987fc9382b83cbcc2d7171dc8b"
+  ],
+  "layout": [
+    "docs/lessons.md",
+    "43792b1a185473fdbb9c653b68aafec3b185bebf0ab6e84c565b04fd39d7b475"
+  ],
+  "intent": [
+    "docs/lessons.md",
+    "92d6842f03fbbff79e5bb4fb65d0cbabcf207ead19e30e6d76b03dc933ad509e"
+  ]
+}

@@ -1,0 +1,8 @@
+name: experience-recall
+version: 0.3.0
+description: Advisory revision lessons and local evidence-linked feedback.
+provides_tools:
+  - experience_evaluate
+provides_hooks:
+  - pre_llm_call
+  - transform_tool_result
